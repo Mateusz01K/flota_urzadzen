@@ -1,0 +1,15 @@
+alert:
+  - listOpen:
+  - forDevice:
+  - acknowledge:
+  - watch:
+fleet:
+  - devices:
+  - device:
+  - registerDevice:
+  - updateThresholds:
+  - watch:
+telemetry:
+  - history:
+  - hourlyStats:
+  - watch:

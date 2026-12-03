@@ -1,0 +1,9 @@
+# Readings aggregated per hour (computed in SQL).
+class: HourlyStat
+fields:
+  hour: DateTime
+  avgTemperature: double
+  minTemperature: double
+  maxTemperature: double
+  minStockPercent: int
+  readings: int

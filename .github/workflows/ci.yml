@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  dart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Dependencies (workspace)
+        run: flutter pub get
+
+      - name: Serverpod CLI and code generation
+        run: |
+          dart pub global activate serverpod_cli 4.1.2
+          cd fleet_server && serverpod generate
+
+      - name: Server analysis
+        run: dart analyze fleet_server
+
+      - name: Server tests (logic without a database)
+        working-directory: fleet_server
+        run: dart test test/unit
+
+      - name: Flutter app analysis
+        working-directory: fleet_flutter
+        run: flutter analyze
+
+      - name: Flutter app tests
+        working-directory: fleet_flutter
+        run: flutter test
+
+  simulator:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Simulator tests
+        working-directory: simulator
+        run: python -m unittest -v test_simulator

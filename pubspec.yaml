@@ -1,0 +1,11 @@
+name: fleet_workspace
+description: Vending machine fleet panel (Flutter + Serverpod + PostgreSQL).
+publish_to: none
+
+environment:
+  sdk: ^3.12.2
+
+workspace:
+  - fleet_server
+  - fleet_client
+  - fleet_flutter

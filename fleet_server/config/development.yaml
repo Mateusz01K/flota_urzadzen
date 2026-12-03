@@ -1,0 +1,39 @@
+# Local configuration. Passwords are in passwords.yaml (see passwords.example.yaml).
+
+apiServer:
+  port: 8180
+  publicHost: localhost
+  publicPort: 8180
+  publicScheme: http
+
+insightsServer:
+  port: 8181
+  publicHost: localhost
+  publicPort: 8181
+  publicScheme: http
+
+# The POST /api/telemetry route for devices runs on this port.
+webServer:
+  port: 8182
+  publicHost: localhost
+  publicPort: 8182
+  publicScheme: http
+
+# PostgreSQL from docker-compose.yaml (port 8090 on the host).
+database:
+  host: localhost
+  port: 8090
+  name: fleet
+  user: postgres
+
+redis:
+  enabled: false
+  host: localhost
+  port: 8091
+
+maxRequestSize: 524288
+
+sessionLogs:
+  persistentEnabled: true
+  consoleEnabled: true
+  consoleLogFormat: text

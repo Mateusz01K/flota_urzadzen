@@ -1,0 +1,14 @@
+# A single reading sent by a device.
+class: TelemetryReading
+table: telemetry_reading
+fields:
+  deviceId: int, relation(parent=device)
+  recordedAt: DateTime
+  temperature: double
+  stockPercent: int
+  doorOpen: bool
+  errorCode: String?
+indexes:
+  # History and stats always filter by device and time.
+  telemetry_device_time_idx:
+    fields: deviceId, recordedAt

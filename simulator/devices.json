@@ -1,0 +1,8 @@
+[
+  {"serialNumber": "AUT-001", "apiKey": "demo-key-AUT-001", "scenario": "normal",           "minTemperature": 2, "maxTemperature": 8},
+  {"serialNumber": "AUT-002", "apiKey": "demo-key-AUT-002", "scenario": "normal",           "minTemperature": 2, "maxTemperature": 8},
+  {"serialNumber": "AUT-003", "apiKey": "demo-key-AUT-003", "scenario": "cooling_failure",  "minTemperature": 2, "maxTemperature": 8},
+  {"serialNumber": "AUT-004", "apiKey": "demo-key-AUT-004", "scenario": "heavy_traffic",    "minTemperature": 2, "maxTemperature": 8},
+  {"serialNumber": "AUT-005", "apiKey": "demo-key-AUT-005", "scenario": "flaky_connection", "minTemperature": 2, "maxTemperature": 8},
+  {"serialNumber": "AUT-006", "apiKey": "demo-key-AUT-006", "scenario": "normal",           "minTemperature": 5, "maxTemperature": 30}
+]

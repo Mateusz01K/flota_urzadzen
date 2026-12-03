@@ -1,0 +1,17 @@
+# Dart / Flutter
+.dart_tool/
+.packages
+build/
+pubspec_overrides.yaml
+*.iml
+.idea/
+.vscode/
+
+# Serverpod
+fleet_server/config/passwords.yaml
+.serverpod/
+
+# Python
+__pycache__/
+*.pyc
+.venv/

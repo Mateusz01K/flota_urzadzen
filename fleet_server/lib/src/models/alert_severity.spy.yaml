@@ -1,0 +1,6 @@
+enum: AlertSeverity
+serialized: byName
+values:
+  - info
+  - warning
+  - critical

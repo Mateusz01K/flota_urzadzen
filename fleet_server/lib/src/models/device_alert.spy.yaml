@@ -1,0 +1,15 @@
+# Alert raised from telemetry (e.g. temperature too high, out of stock).
+# An alert stays open until a technician acknowledges it (acknowledgedAt = null).
+class: DeviceAlert
+table: device_alert
+fields:
+  device: Device?, relation
+  ### Short rule code, e.g. TEMP_HIGH. Used to avoid duplicate open alerts.
+  code: String
+  severity: AlertSeverity
+  message: String
+  createdAt: DateTime
+  acknowledgedAt: DateTime?
+indexes:
+  device_alert_open_idx:
+    fields: deviceId, code, acknowledgedAt

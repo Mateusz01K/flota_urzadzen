@@ -1,0 +1,8 @@
+# Device status shown in the panel.
+enum: DeviceStatus
+serialized: byName
+values:
+  - online
+  - warning
+  - error
+  - offline

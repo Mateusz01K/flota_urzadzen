@@ -1,0 +1,27 @@
+# A self-service device (vending machine) in the field.
+# temperature / stockPercent / doorOpen / errorCode hold the last known state,
+# so the fleet list does not have to read the readings table.
+class: Device
+table: device
+fields:
+  ### Serial number given at the factory, e.g. AUT-001.
+  serialNumber: String
+  name: String
+  location: String
+  firmwareVersion: String
+  status: DeviceStatus
+  lastSeenAt: DateTime?
+  temperature: double?
+  stockPercent: int?
+  doorOpen: bool
+  errorCode: String?
+  ### Allowed temperature range inside the device (°C).
+  minTemperature: double
+  maxTemperature: double
+  ### SHA-256 hash of the device key. The key itself is never stored.
+  ### A serverOnly field must be nullable (the app never receives it).
+  apiKeyHash: String?, scope=serverOnly
+indexes:
+  device_serial_unique_idx:
+    fields: serialNumber
+    unique: true

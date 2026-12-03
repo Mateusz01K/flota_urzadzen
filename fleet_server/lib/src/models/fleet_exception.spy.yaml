@@ -1,0 +1,4 @@
+# Business error passed to the app (e.g. serial number already taken).
+exception: FleetException
+fields:
+  message: String

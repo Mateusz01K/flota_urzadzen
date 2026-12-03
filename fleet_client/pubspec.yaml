@@ -1,0 +1,11 @@
+name: fleet_client
+description: Klient wygenerowany przez Serverpod dla panelu floty.
+publish_to: none
+
+environment:
+  sdk: ^3.12.2
+
+resolution: workspace
+
+dependencies:
+  serverpod_client: 4.1.2
